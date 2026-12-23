@@ -4,9 +4,9 @@ Volleyball Price Tracker is a web app that takes volleyball price data from a va
 
 ## Requirements
 
-Git and Node.js 24 or newer. Check if you have both by running `git --version` and `node --version`
+Git and Node.js 24 or newer. Check if you have both by running `git --version` and `node --version`.
 
-Git download: https://git-scm.com/install/
+Git download: https://git-scm.com/install/\
 Node.js download: https://nodejs.org/en/download
 
 ## Installation
