@@ -1,14 +1,14 @@
 {
-  "name": "volleyballpricescraper",
+  "name": "Volleyballpricetracker",
   "version": "1.0.0",
   "description": "Compares volleyball prices across stores",
-  "homepage": "https://github.com/qdennis/VolleyballPriceScraper#readme",
+  "homepage": "https://github.com/qdennis/Volleyball-price-tracker#readme",
   "bugs": {
-    "url": "https://github.com/qdennis/VolleyballPriceScraper/issues"
+    "url": "https://github.com/qdennis/Volleyball-price-tracker/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/qdennis/VolleyballPriceScraper.git"
+    "url": "git+https://github.com/qdennis/Volleyball-price-tracker.git"
   },
   "license": "ISC",
   "author": "Dennis Qin",
