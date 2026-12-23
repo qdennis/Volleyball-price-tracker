@@ -1,0 +1,25 @@
+{
+  "name": "volleyballpricescraper",
+  "version": "1.0.0",
+  "description": "Compares volleyball prices across stores",
+  "homepage": "https://github.com/qdennis/VolleyballPriceScraper#readme",
+  "bugs": {
+    "url": "https://github.com/qdennis/VolleyballPriceScraper/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qdennis/VolleyballPriceScraper.git"
+  },
+  "license": "ISC",
+  "author": "Dennis Qin",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
