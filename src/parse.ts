@@ -1,6 +1,5 @@
 import * as cheerio from "cheerio";
 import type {Product} from "./product.ts";
-import { parse } from "path";
 
 export function parseProducts(html: string) : Product[] {
     const $ = cheerio.load(html);
@@ -15,7 +14,31 @@ export function parseProducts(html: string) : Product[] {
         const model = product.find(".card-sku span:last-child").text().trim();
         const link = product.find(".card-figure a").attr("href");
 
-        console.log(name, brand, priceText, model, link);
+        if (!name || !priceText?.trim() || !link) {
+            console.warn("Could not find an item.")
+            continue //log this somewhere
+        }
+
+        const price = Number(priceText.replaceAll(",", ""));
+
+        if (Number.isNaN(price)) {
+            console.warn("Could not retrieve price for " + name)
+            continue
+        }
+
+        const priceCents = Math.round(price * 100);
+
+        const newProduct: Product = {
+            name: name,
+            brand: brand ?? null,
+            priceCents: priceCents,
+            model: model || null,
+            link: link
+        }
+
+        products.push(newProduct);
+
+
     }
         
     return products
