@@ -14,21 +14,32 @@ export function parseProducts(html: string) : Product[] {
         const model = product.find(".card-sku span:last-child").text().trim();
         const link = product.find(".card-figure a").attr("href");
 
-        if (!name || !priceText?.trim() || !link) {
-            console.warn("Could not find an item.")
-            continue //log this somewhere
-        }
+        if (!name || !priceText?.trim() || !link) { // data validator
+            const missing: string[] = [];
+            if (!name) missing.push("name");
+            if (!priceText?.trim()) missing.push("price")
+            if (!link) missing.push("link")
+            
+            const missingBallInfo = name || model || "unknown ball"
+            console.warn(`Skipped ${missingBallInfo}: missing ${missing.join(", ")}`)
 
+            continue 
+        }
+        //price validity checkers
         const price = Number(priceText.replaceAll(",", ""));
 
-        if (Number.isNaN(price)) {
-            console.warn("Could not retrieve price for " + name)
+        if (isNaN(price)) { 
+            console.warn(`Price for ${name} is not parsable.`)
+            continue
+        }
+        if (price <= 0) {
+            console.warn(`Price of ${name} is 0 or less`)
             continue
         }
 
         const priceCents = Math.round(price * 100);
 
-        const newProduct: Product = {
+        const newProduct: Product = { // construct new type
             name: name,
             brand: brand ?? null,
             priceCents: priceCents,

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Marchant parser test page</title>
+  </head>
+  <body>
+    <ul>
+        <li class="product">
+            <article data-name="ball1" data-product-brand="brand1" data-product-price="57.75">
+                <figure class="card-figure">
+                    <a href ="example.com/brand1"></a>
+                </figure>
+                <div class="card-body">
+                    <p class="card-text card-sku">
+                        <span>Item #: 1</span>
+                        <span>V1234</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+        <li class="product">
+            <article data-name="ball2" data-product-brand="brand2" data-product-price="123.42">
+                <figure class="card-figure">
+                    <a href ="example.com/brand2"></a>
+                </figure>
+                <div class="card-body">
+                    <p class="card-text card-sku">
+                        <span>Item #: 2</span>
+                        <span>B_44994</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+        <li class="product">
+            <article data-name="ball3" data-product-brand="brand3" data-product-price="05.53">
+                <figure class="card-figure">
+                    <a href ="example.com/brand3"></a>
+                </figure>
+                <div class="card-body">
+                    <p class="card-text card-sku">
+                        <span>Item #: 3</span>
+                        <span>ZZZ111</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+        <li class="product">
+            <article data-name="ball4" data-product-brand="brand4" data-product-price="1,299.00">
+                <figure class="card-figure">
+                    <a href ="example.com/brand4"></a>
+                </figure>
+                <div class="card-body">
+                    <p class="card-text card-sku">
+                        <span>Item #: 4</span>
+                        <span>V1234</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+        <li class="product">
+            <article data-name="missing-price" data-product-brand="brand5" data-product-price="">
+                <figure class="card-figure">
+                    <a href ="example.com/brand5"></a>
+                </figure>
+                <div class="card-body">
+                    <p class="card-text card-sku">
+                        <span>Item #: 5</span>
+                        <span>V1234</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+        <li class="product">
+            <article data-name="range-price" data-product-brand="brand6" data-product-price="50.00 - 60.00">
+                <figure class="card-figure">
+                    <a href ="example.com/brand6"></a>
+                </figure>
+                <div class="card-body">
+                    <p class="card-text card-sku">
+                        <span>Item #: 6</span>
+                        <span>V1234</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+        <li class="product">
+            <article data-name="zero-price" data-product-brand="brand7" data-product-price="0">
+                <figure class="card-figure">
+                    <a href ="example.com/brand7"></a>
+                </figure>
+                <div class="card-body">
+                    <p class="card-text card-sku">
+                        <span>Item #: 7</span>
+                        <span>V1234</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+        <li class="product">
+            <article data-name="crossout-price" data-product-brand="brand8" data-product-price="29.99">
+                <figure class="card-figure">
+                    <a href ="example.com/brand8"></a>
+                </figure>
+                <div class="card-body">
+                    <span>$49.99</span>
+                    <p class="card-text card-sku">
+                        <span>Item #: 8</span>
+                        <span>V1234</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+        <li class="product">
+            <article data-name="missing-model" data-product-brand="brand9" data-product-price="29.99">
+                <figure class="card-figure">
+                    <a href ="example.com/brand9"></a>
+                </figure>
+                <div class="card-body">
+                    <p>
+                        <span>Item #: 9</span>
+                        <span>V1234</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+    </ul>
+
+  </body>
+</html>
