@@ -1,10 +1,11 @@
-import { readFileSync } from "node:fs";
+import { downloadPage } from "./fetch.ts";
 import { parseProducts } from "./parse.ts";
 
-const html = readFileSync("saved-pages/marchants.html", "utf8");
+const url = "https://www.marchants.com/volleyballs/game/";
+const html = await downloadPage(url);
 const products = parseProducts(html);
 products.sort((a, b) => a.priceCents - b.priceCents);
 
 for (const ball of products) {
-    console.log(`$${(ball.priceCents / 100).toFixed(2)}  ${ball.name} (${ball.model})`);
+    console.log(`$${(ball.priceCents / 100).toFixed(2)}  ${ball.name} (${ball.model ?? "no model"})`);
 }
