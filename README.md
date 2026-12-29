@@ -19,12 +19,12 @@ Node.js download: https://nodejs.org/en/download
 
     ### Database setup (first time only):
     - Copy the example file using `cp .env.example .env`.
-    - Take the database password from `compose.yaml`.
+    - Add the database password from `compose.yaml` and put it into the `.env` file.
     - Start PostgreSQL using `docker compose up -d` in terminal.
-    - Create the tables using the commands in schema.sql.
+    - Create the tables in the database by typing `docker compose exec -T db psql -U volleyball -d volleyball < db/schema.sql`
 
-5. To run the program, simple type `npm start` in the terminal.
-6. To tes the program use `npm test` to see if the program is running as expected.
+5. To run the program, type `npm start` in the terminal.
+6. To test the program use `npm test` to see if the program is running as expected.
 
 ## Current status
 
