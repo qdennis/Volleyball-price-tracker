@@ -10,17 +10,25 @@ Git download: https://git-scm.com/install/
 
 Node.js download: https://nodejs.org/en/download
 
-## Installation
+## Installation and running the program
 
-1. Clone the repository using `git clone https://github.com/qdennis/Volleyball-price-tracker`.
-2. Enter the cloned repository using `cd Volleyball-price-tracker`.
-3. Install the packages using `npm install`.
-4. Run the app using `npm start`.
-5. A list of volleyballs should appear starting with the cheapest.
+1. Download docker desktop: https://www.docker.com/products/docker-desktop/
+2. Clone the repository using `git clone https://github.com/qdennis/Volleyball-price-tracker`.
+3. Enter the cloned repository using `cd Volleyball-price-tracker`.
+4. Install the packages using `npm install`.
+
+    ### Database setup (first time only):
+    - Copy the example file using `cp .env.example .env`.
+    - Take the database password from `compose.yaml`.
+    - Start PostgreSQL using `docker compose up -d` in terminal.
+    - Create the tables using the commands in schema.sql.
+
+5. To run the program, simple type `npm start` in the terminal.
+6. To tes the program use `npm test` to see if the program is running as expected.
 
 ## Current status
 
-- App is currently a work in progress and is able to fetch live prices from one website (Marchants).
+- App is currently a work in progress and is able to fetch live prices of volleyballs from one website (Marchants) and stores the price history into PostgreSQL.
 
 
 
