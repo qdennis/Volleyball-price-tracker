@@ -16,13 +16,15 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test",
-    "start": "node src/index.ts"
+    "start": "node --env-file=.env src/index.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
     "typescript": "^7.1.2"
   },
   "dependencies": {
-    "cheerio": "^1.2.0"
+    "cheerio": "^1.2.0",
+    "pg": "^8.23.1"
   }
 }

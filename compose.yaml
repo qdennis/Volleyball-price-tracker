@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: volleyball
+      POSTGRES_PASSWORD: a3aysl15oDebBtlle24lv
+      POSTGRES_DB: volleyball
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:
