@@ -23,8 +23,10 @@ Node.js download: https://nodejs.org/en/download
     - Start PostgreSQL using `docker compose up -d` in terminal.
     - Create the tables in the database by typing `docker compose exec -T db psql -U volleyball -d volleyball < db/schema.sql`
 
-5. To run the program, type `npm start` in the terminal.
-6. To test the program use `npm test` to see if the program is running as expected.
+5. Ensure the database is running using: `docker compose up -d`
+6. To get the latest prices, type `npm start` in the terminal.
+7. To start the API, do `npm run api` and to access the json information, open http://localhost:3000/products in your browser.
+8. To test the program use `npm test` to see if the program is running as expected.
 
 ## Current status
 
