@@ -25,12 +25,18 @@ Node.js download: https://nodejs.org/en/download
 
 5. Ensure the database is running using: `docker compose up -d`
 6. To get the latest prices, type `npm start` in the terminal.
-7. To start the API, do `npm run api` and to access the json information, open http://localhost:3000/products in your browser.
-8. To test the program use `npm test` to see if the program is running as expected.
+7. To start the API, do `npm run api`. Check if it is working by going to `http://localhost:3000/products`.
+8. Open a second terminal because the API has to keep running.
+9. Go into the website's folder using `cd web` and then install packages using `npm install`.
+10. Get the website running using: `npm run dev` and open the provided link which should be `http://localhost:5173` in your browser.
+
+## Testing
+
+To test if the parser is functional, run `npm test` in the main file which should be volleyball-price-tracker
 
 ## Current status
 
-- App is currently a work in progress and is able to fetch live prices of volleyballs from one website (Marchants) and stores the price history into PostgreSQL.
+This app fetches live prices from one store (Marchants), saves the price history in PostgreSQL and shows the latest prices on a React page. 
 
 
 
