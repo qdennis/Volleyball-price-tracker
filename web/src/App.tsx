@@ -9,12 +9,21 @@ type Ball = {
 
 function App() {
   const[balls, setBalls] = useState<Ball[]>([]);
+  const[error, setError] = useState("");
+  const[loading, setLoading] = useState(true);
   
   useEffect(() => {
       async function loadBalls() {
         const response = await fetch("/products")
-        const data = await response.json();
+        if (!response.ok) {
+          setError("Could not retrieve prices right now. Try again later.");
+          setLoading(false);
+          return;
+        }
+        const data: Ball[] = await response.json();
+        data.sort((a, b) => a.price_cents - b.price_cents);
         setBalls(data);
+        setLoading(false)
       }
       loadBalls();
   }, []);
@@ -22,6 +31,8 @@ function App() {
   return (
     <main>
       <h1>Volleyball Price Tracker</h1>
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
       {balls.map((ball)=> (
         <div key={ball.id}>
           <h2>{ball.name}</h2>
