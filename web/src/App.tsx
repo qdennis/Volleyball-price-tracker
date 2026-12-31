@@ -31,7 +31,13 @@ function App() {
 
   return (
     <main>
-      <h1>Volleyball Price Tracker</h1>
+      <header className="menu">
+        <span className="menu-name">Volleyball price tracker</span>
+        <nav>
+          <a href="/">Volleyballs</a>
+        </nav>
+      </header>
+      <h1>Volleyballs</h1>
       {loading && <p>Loading...</p>}
       {error && <p>{error}</p>}
       {balls.map((ball)=> (
