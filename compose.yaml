@@ -9,6 +9,24 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - db-data:/var/lib/postgresql
+    
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgres://volleyball:a3aysl15oDebBtlle24lv@db:5432/volleyball
+    depends_on:
+      - db
+  
+  scraper:
+    build: .
+    command: ["node", "src/index.ts"]
+    environment:
+      - DATABASE_URL=postgres://volleyball:a3aysl15oDebBtlle24lv@db:5432/volleyball
+    depends_on:
+      - db
+    profiles: ["scrape"]
 
 volumes:
   db-data:
