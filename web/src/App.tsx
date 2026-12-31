@@ -5,6 +5,7 @@ type Ball = {
   name: string;
   store: string;
   price_cents: number;
+  link: string;
 };
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
           <h2>{ball.name}</h2>
           <p>Sold at {ball.store}</p>
           <p>${(ball.price_cents / 100).toFixed(2)}</p>
+          <a href = {ball.link} target="_blank" rel="noreferer">View at {ball.store}</a>
         </div>
       ))}
     </main>
